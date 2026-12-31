@@ -1,7 +1,7 @@
 {{/* Recibe una string con la ubicación: "home", "es_lo_que_hay", etc. */}}
 {{ $ubicacion := . }}
 {{ $activos := slice }}
-{{ range (site.Data.publicidades.anunciantes | default slice) }}
+{{ range (hugo.Data.publicidades.anunciantes | default slice) }}
   {{ if and .activo (in .ubicaciones $ubicacion) }}
     {{ $activos = $activos | append . }}
   {{ end }}

@@ -5,7 +5,7 @@
 {{- $description := $podcast.description | default .Description | default .Summary | default site.Params.description | default .Title -}}
 {{- $explicit := $podcast.explicit | default "no" -}}
 {{- $category := $podcast.category | default "Society & Culture" -}}
-{{- $language := $podcast.language | default site.LanguageCode | default "es-AR" -}}
+{{- $language := $podcast.language | default site.Language.Locale | default "es-AR" -}}
 {{- $channelImage := $podcast.image | default .Params.image | default .Params.featureimage | default site.Params.podcast.image | default "" -}}
 {{- $episodes := .RegularPages.ByDate.Reverse -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML }}

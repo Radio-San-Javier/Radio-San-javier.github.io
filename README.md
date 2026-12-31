@@ -14,11 +14,57 @@ Incluye placeholders para agregar capturas de pantalla en `docs/images/`.
 
 ## Desarrollo local
 
+Versiones comprobadas: **Hugo 0.173.2**, **Blowfish 3.17.0** y **Decap CMS 3.20.0**.
+Instalar Hugo 0.173.2 desde sus [releases oficiales](https://github.com/gohugoio/hugo/releases/tag/v0.173.2).
+El tema incluye sus recursos compilados; no hace falta instalar dependencias npm.
+
+Después de clonar el repositorio, inicializar el tema en el commit fijado:
+
 ```bash
+git submodule update --init --recursive
+hugo version
 hugo server -D
 ```
 
-Luego abrir la URL local que indique Hugo.
+Luego abrir la URL local que indique Hugo. `-D` muestra borradores solo en desarrollo.
+
+## Compilación y Netlify
+
+`netlify.toml` fija Hugo 0.173.2, el comando `hugo --gc --minify` y la salida `public/`.
+Git guarda el commit exacto de Blowfish en el submódulo `themes/blowfish/`.
+No usar `git submodule update --remote` durante el despliegue: debe respetar ese commit.
+
+Para comprobar una actualización antes de publicarla:
+
+```bash
+hugo --gc --minify --panicOnWarning
+python3 -m unittest discover -s tests
+```
+
+Las pruebas necesitan Python 3. Revisan navegación, recursos JavaScript, búsqueda,
+reproductores, RSS y la versión de Decap. No descargan ni reproducen audio.
+Si se genera el sitio en otra carpeta, indicar su ruta con `SITE_OUTPUT` al ejecutar las pruebas.
+
+Antes de integrar cambios en `main`, usar un Deploy Preview de una pull request, si
+está habilitado en Netlify. Comprobar allí el menú en escritorio y móvil, la búsqueda,
+las páginas de programas y los RSS. El acceso al panel privado de Netlify es necesario
+para confirmar la rama de producción, los previews y cualquier ajuste de compilación
+que no esté en este repositorio.
+
+## Mantenimiento del editor
+
+`static/admin/index.html` fija Decap CMS 3.20.0 para evitar cambios automáticos desde el CDN.
+Actualizar esa versión por separado y comprobar el acceso y la edición antes de publicarla.
+
+El backend actual sigue siendo `git-gateway`. [Netlify lo declaró obsoleto](https://docs.netlify.com/manage/security/secure-access-to-sites/git-gateway/):
+continúa funcionando en sitios existentes, pero no recibe correcciones funcionales.
+No desactivarlo antes de preparar y comprobar su reemplazo.
+
+La migración queda pendiente. Primero hay que confirmar si cada editor puede usar una
+cuenta de GitHub. Después se puede elegir el backend y configurar la autenticación.
+Antes del cambio, comprobar con un editor autorizado: invitación o acceso, carga de
+imágenes y guardado de un borrador. Esas comprobaciones pueden escribir en el repositorio;
+no forman parte de las pruebas automáticas locales.
 
 ## Editor simple de contenido
 

@@ -173,9 +173,9 @@ html.dark .grilla-slot           { border-color: rgba(255,255,255,0.07); }
 </style>
 
 <div class="grilla-container">
-  <h2 class="grilla-titulo">{{ .Site.Data.grilla.titulo }}</h2>
+  <h2 class="grilla-titulo">{{ hugo.Data.grilla.titulo }}</h2>
   <div class="grilla-leyenda">
-    {{ range .Site.Data.grilla.leyenda }}
+    {{ range hugo.Data.grilla.leyenda }}
     <span class="grilla-badge grilla-{{ .tipo | replaceRE "_" "-" }}">{{ .label }}</span>
     {{ end }}
   </div>
@@ -194,7 +194,7 @@ html.dark .grilla-slot           { border-color: rgba(255,255,255,0.07); }
 
 <script>
 (function () {
-  const data = {{ .Site.Data.grilla | jsonify | safeJS }};
+  const data = {{ hugo.Data.grilla | jsonify | safeJS }};
   const horas = data.horas;
   const dias  = data.dias;
   const H = horas.length;

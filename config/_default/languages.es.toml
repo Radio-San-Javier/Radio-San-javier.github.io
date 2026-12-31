@@ -1,6 +1,6 @@
 disabled = false
-languageCode = "es-AR"
-languageName = "Español"
+locale = "es-AR"
+label = "Español"
 weight = 1
 title = "Radio San Javier"
 

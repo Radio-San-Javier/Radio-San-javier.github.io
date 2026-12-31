@@ -1,4 +1,4 @@
-{{ $radio := site.Data.radio }}
+{{ $radio := hugo.Data.radio }}
 {{ $name := index $radio "name" | default "Radio San Javier" }}
 {{ $frequency := index $radio "frequency" | default "" }}
 {{ $tagline := index $radio "tagline" | default "" }}

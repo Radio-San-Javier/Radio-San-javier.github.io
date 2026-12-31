@@ -10,7 +10,12 @@
   },
   "deployment": {
     "currentBaseURL": "https://radiosanjavier.netlify.app/",
-    "possibleTargets": ["Netlify", "GitHub Pages"],
+    "provider": "Netlify",
+    "configuration": "netlify.toml",
+    "hugoVersion": "0.173.2",
+    "themeVersion": "3.17.0",
+    "decapVersion": "3.20.0",
+    "cmsBackend": "git-gateway (deprecated; migration pending)",
     "cms": "Decap CMS / Netlify CMS",
     "adminPath": "/admin/",
     "generatedOutputDirectory": "public/"

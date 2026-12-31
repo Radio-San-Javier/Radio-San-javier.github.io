@@ -162,7 +162,7 @@
 {{ $lluvia     := "" }}
 {{ $actualizado := "" }}
 {{ $ok         := false }}
-{{ with site.Data.clima }}
+{{ with hugo.Data.clima }}
   {{ $temp       = printf "%.1f°C"  (float .Temperatura) }}
   {{ $hum        = printf "%d%%"    (int (math.Round (float .Humedad))) }}
   {{ $viento     = printf "%d km/h" (int (math.Round (mul (float (index . "Velocidad de Viento")) 3.6))) }}
@@ -196,7 +196,7 @@
 
 <script>
 (function () {
-  const data = {{ site.Data.grilla | jsonify | safeJS }};
+  const data = {{ hugo.Data.grilla | jsonify | safeJS }};
   const dias = data.dias;
   const shortDias = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
   const jsDay = new Date().getDay();
