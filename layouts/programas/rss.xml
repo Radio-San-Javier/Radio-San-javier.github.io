@@ -1,7 +1,7 @@
 {{- $podcast := .Params.podcast | default dict -}}
 {{- $author := $podcast.author | default .Title -}}
 {{- $ownerName := $podcast.ownerName | default $author -}}
-{{- $ownerEmail := $podcast.ownerEmail | default site.Params.Author.email | default "radiosanjavier@gmail.com" -}}
+{{- $ownerEmail := $podcast.ownerEmail | default site.Params.Author.email | default "comunicacionradiosj@gmail.com" -}}
 {{- $description := $podcast.description | default .Description | default .Summary | default site.Params.description | default .Title -}}
 {{- $explicit := $podcast.explicit | default "no" -}}
 {{- $category := $podcast.category | default "Society & Culture" -}}

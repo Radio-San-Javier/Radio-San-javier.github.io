@@ -16,14 +16,14 @@ title = "Radio San Javier"
 
 [params.author]
   name = "Radio San Javier"
-  email = "radiosanjavier@gmail.com"
+  email = "comunicacionradiosj@gmail.com"
   image = "img/radio_logo_cropped.jpg"
   imageQuality = 96
   headline = "La radio del pueblo"
   bio = "Radio San Javier"
   links = [
-    { email = "mailto:hello@your_domain.com" },
-    { link = "https://link-to-some-website.com/" },
+    { email = "mailto:comunicacionradiosj@gmail.com" },
+    { whatsapp = "https://wa.me/5493544537626" },
 #     { amazon = "https://www.amazon.com/hz/wishlist/ls/wishlist-id" },
 #     { apple = "https://www.apple.com" },
 #     { blogger = "https://username.blogspot.com/" },

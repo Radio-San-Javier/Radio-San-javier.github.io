@@ -37,6 +37,13 @@ class SiteTests(unittest.TestCase):
                 if url.startswith("/") and not url.startswith("//"):
                     self.assertTrue((OUTPUT / unquote(urlsplit(url).path).lstrip("/")).is_file(), url)
 
+    def test_contact_links(self):
+        links = {attrs.get("href") for tag, attrs in Document(OUTPUT / "index.html").elements if tag == "a"}
+        self.assertIn("mailto:comunicacionradiosj@gmail.com", links)
+        self.assertIn("https://wa.me/5493544537626", links)
+        self.assertNotIn("mailto:hello@your_domain.com", links)
+        self.assertNotIn("https://link-to-some-website.com/", links)
+
     def test_players_preserve_stream_and_do_not_autoplay(self):
         radio = json.loads((ROOT / "data/radio.json").read_text(encoding="utf-8"))
         for page in ("index.html", "radio-player.html"):
@@ -65,6 +72,9 @@ class SiteTests(unittest.TestCase):
                 channel = ET.parse(OUTPUT / "programas" / program / "index.xml").getroot().find("channel")
                 self.assertIsNotNone(channel)
                 self.assertTrue(channel.findtext("language").startswith("es"))
+                self.assertEqual(channel.findtext("itunes:owner/itunes:email", namespaces={
+                    "itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd"
+                }), "comunicacionradiosj@gmail.com")
                 items = channel.findall("item")
                 self.assertTrue(items)
                 for item in items:

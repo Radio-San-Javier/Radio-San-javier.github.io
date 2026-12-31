@@ -281,7 +281,7 @@ description: "Programas de Acha y Machete en Radio San Javier."
 podcast:
   author: "Acha y Machete"
   ownerName: "Radio San Javier"
-  ownerEmail: "radiosanjavier@gmail.com"
+  ownerEmail: "comunicacionradiosj@gmail.com"
   description: "Programas de Acha y Machete en Radio San Javier."
   category: "Society & Culture"
   explicit: "no"

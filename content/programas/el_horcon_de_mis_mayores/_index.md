@@ -17,7 +17,7 @@ groupByYear: false
 podcast:
   author: "El Horcón de mis Mayores"
   ownerName: "Radio San Javier"
-  ownerEmail: "radiosanjavier@gmail.com"
+  ownerEmail: "comunicacionradiosj@gmail.com"
   description: "El horcón de mis mayores, folklore argentino desde Traslasierra por Radio San Javier."
   category: "Music"
   explicit: "no"

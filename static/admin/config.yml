@@ -50,7 +50,7 @@ collections:
             fields:
               - {label: "Autor", name: "author", widget: "string", required: false}
               - {label: "Nombre propietario", name: "ownerName", widget: "string", required: false, default: "Radio San Javier"}
-              - {label: "Email propietario", name: "ownerEmail", widget: "string", required: false, default: "radiosanjavier@gmail.com"}
+              - {label: "Email propietario", name: "ownerEmail", widget: "string", required: false, default: "comunicacionradiosj@gmail.com"}
               - {label: "Descripción podcast", name: "description", widget: "text", required: false}
               - {label: "Categoría", name: "category", widget: "string", required: false, default: "Society & Culture"}
               - {label: "Explícito", name: "explicit", widget: "select", required: false, options: ["no", "yes", "clean"], default: "no"}
