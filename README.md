@@ -2,15 +2,20 @@
 
 Sitio web de Radio San Javier, hecho con [Hugo](https://gohugo.io/) y el tema Blowfish.
 
-## Tutorial para agregar contenido
+## Agregar contenido
 
-Hay una guía paso a paso para editar contenido desde el editor web:
+El flujo inicial para los editores es escribir localmente y enviar la noticia para revisión.
+No necesitan cuentas de GitHub ni dar acceso al repositorio a otro servicio:
 
-```txt
-docs/tutorial-agregar-contenido.md
-```
+- [Guía para escribir y enviar noticias](docs/escribir-noticias-localmente.md).
+- [Carpeta modelo para duplicar](plantillas/noticia/), con `index.md` en borrador.
 
-Incluye placeholders para agregar capturas de pantalla en `docs/images/`.
+Quien publica revisa el material, completa la fecha y lo incorpora en `content/posts/`.
+La plantilla está fuera de `content/` y no aparece en el sitio.
+
+También sigue disponible la [guía del editor web Decap](docs/tutorial-agregar-contenido.md).
+Esa guía incluye placeholders para capturas de pantalla en `docs/images/`.
+El acceso existente no se desactiva ni se migra a DecapBridge con este flujo.
 
 ## Desarrollo local
 
