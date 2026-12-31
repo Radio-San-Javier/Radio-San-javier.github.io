@@ -1,6 +1,6 @@
 ---
 title: "Es lo que hay"
-description: "Ahora de lunes a viernes!!!"
+description: "Lunes a viernes de 10 a 12 hs."
 date: "2026-01-31"
 showDate : true
 showDateUpdated : false

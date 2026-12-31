@@ -1,6 +1,6 @@
 ---
 title: "Recreo"
-description: "Ahora de lunes a viernes!!!"
+description: "Miércoles de 16 a 17 hs."
 date: "2026-01-28"
 showDate : true
 showDateUpdated : false

@@ -1,6 +1,6 @@
 ---
 title: "Jugosas"
-description: "Ahora de lunes a viernes!!!"
+description: "Lunes de 20 a 21 hs."
 date: "2026-01-29"
 showDate : true
 showDateUpdated : false

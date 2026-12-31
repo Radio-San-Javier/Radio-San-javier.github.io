@@ -66,6 +66,31 @@ class SiteTests(unittest.TestCase):
                 path /= "index.html"
             self.assertTrue(path.is_file(), url)
 
+    def test_demo_pages_are_not_published(self):
+        entries = json.loads((OUTPUT / "index.json").read_text(encoding="utf-8"))
+        indexed = {entry["permalink"] for entry in entries}
+        paths = ["posts/test-4", "posts/sarsaa", "posts/prueba-desde-decap",
+                 "posts/otra-noticia", "programas/es_lo_que_hay/nota-de-ejemplo"]
+        for path in paths:
+            with self.subTest(path=path):
+                self.assertFalse((OUTPUT / path / "index.html").exists())
+                self.assertNotIn("/" + path + "/", indexed)
+
+    def test_program_descriptions(self):
+        descriptions = {
+            "es_lo_que_hay": "Lunes a viernes de 10 a 12 hs.",
+            "el_amor_loco": "Lunes de 17 a 18 hs.",
+            "jugosas": "Lunes de 20 a 21 hs.",
+            "recreo": "Miércoles de 16 a 17 hs.",
+            "imaginario": "Jueves de 19 a 21 hs.",
+        }
+        for program, description in descriptions.items():
+            with self.subTest(program=program):
+                elements = Document(OUTPUT / "programas" / program / "index.html").elements
+                values = [attrs.get("content") for tag, attrs in elements
+                          if tag == "meta" and attrs.get("name") == "description"]
+                self.assertIn(description, values)
+
     def test_podcast_feeds(self):
         for program in ("acha_y_machete", "el_horcon_de_mis_mayores"):
             with self.subTest(program=program):

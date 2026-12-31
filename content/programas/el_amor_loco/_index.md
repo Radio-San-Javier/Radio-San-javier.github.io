@@ -1,6 +1,6 @@
 ---
 title: "El Amor Loco"
-description: "Ahora de lunes a viernes!!!"
+description: "Lunes de 17 a 18 hs."
 date: "2026-01-30"
 showDate : true
 showDateUpdated : false

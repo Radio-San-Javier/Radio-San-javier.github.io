@@ -1,6 +1,6 @@
 ---
 title: "Imaginario"
-description: "Ahora de lunes a viernes!!!"
+description: "Jueves de 19 a 21 hs."
 date: "2026-01-27"
 showDate : true
 showDateUpdated : false
